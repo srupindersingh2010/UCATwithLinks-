@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman's UCAT 2026 — with Links</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #21253a;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8eaf0;
+    --muted: #7b8099;
+    --accent: #4f7cff;
+    --accent-glow: rgba(79,124,255,0.18);
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --purple: #a78bfa;
+    --purple-bg: rgba(167,139,250,0.1);
+    --teal: #2dd4bf;
+    --radius: 10px;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: 'Cascadia Code', 'Fira Code', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; min-height: 100vh; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(15,17,23,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 1.5rem; display: flex; align-items: center; gap: 2rem; height: 56px; }
+  .nav-brand { font-weight: 700; font-size: 15px; color: var(--accent); letter-spacing: -0.3px; white-space: nowrap; }
+  .nav-brand span { color: var(--text); font-weight: 400; }
+  .nav-links { display: flex; gap: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link { font-size: 13px; color: var(--muted); padding: 0 14px; height: 56px; display: flex; align-items: center; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .nav-link:hover { color: var(--text); }
+  .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-score { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .score-pill { background: var(--accent-glow); border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; }
+
+  .hero { padding: 2.5rem 1.5rem 1.5rem; max-width: 980px; margin: 0 auto; }
+  .hero-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; }
+  .hero-title { font-size: clamp(26px, 4.5vw, 40px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; }
+  .hero-title .highlight { color: var(--accent); }
+  .hero-sub { font-size: 14px; color: var(--muted); max-width: 580px; margin-bottom: 1.5rem; }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  @media(max-width:600px) { .hero-stats { grid-template-columns: repeat(2,1fr); } }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem; }
+  .stat-val { font-size: 24px; font-weight: 700; letter-spacing: -1px; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-val.accent { color: var(--accent); }
+  .stat-val.purple { color: var(--purple); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .progress-section { max-width: 980px; margin: 0 auto 1rem; padding: 0 1.5rem; }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+  .progress-bar { background: var(--surface); border-radius: 4px; height: 5px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--purple)); border-radius: 4px; transition: width 0.5s ease; }
+
+  .main { max-width: 980px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* COUNTDOWN */
+  .countdown-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  .cd-item { text-align: center; }
+  .cd-num { font-size: 26px; font-weight: 800; color: var(--accent); font-family: var(--mono); letter-spacing: -1px; }
+  .cd-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .cd-div { font-size: 22px; color: var(--border2); }
+
+  /* WEEK CARDS */
+  .week-grid { display: flex; flex-direction: column; gap: 8px; }
+  .week-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .week-header { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; }
+  .week-header:hover { background: rgba(255,255,255,0.025); }
+  .week-num { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; flex-shrink: 0; }
+  .week-info { flex: 1; }
+  .week-title { font-size: 14px; font-weight: 600; }
+  .week-dates { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .week-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .week-progress-txt { font-size: 11px; color: var(--muted); }
+  .week-chevron { color: var(--muted); font-size: 13px; transition: transform 0.2s; }
+  .week-body { display: none; border-top: 1px solid var(--border); }
+
+  /* DAY ROWS — wider layout for links */
+  .day-row { display: grid; grid-template-columns: 88px 110px 1fr; gap: 12px; align-items: start; padding: 12px 16px; border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  .day-row:last-child { border-bottom: none; }
+  .day-row:hover { background: rgba(255,255,255,0.02); }
+  .day-row.done .day-task-text { text-decoration: line-through; color: var(--muted); }
+  .day-row.done { opacity: 0.6; }
+  @media(max-width:680px) { .day-row { grid-template-columns: 1fr; } .day-date { display: none; } }
+  .day-date { font-size: 12px; font-weight: 500; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+  .day-tag { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; letter-spacing: 0.04em; white-space: nowrap; height: fit-content; }
+  .tag-vr   { background: rgba(79,124,255,0.15); color: #7aa2ff; border: 1px solid rgba(79,124,255,0.3); }
+  .tag-dm   { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+  .tag-qr   { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+  .tag-sjt  { background: rgba(167,139,250,0.12); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.25); }
+  .tag-mock { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+  .tag-rest { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+  .tag-setup{ background: rgba(45,212,191,0.12); color: var(--teal); border: 1px solid rgba(45,212,191,0.25); }
+
+  .day-content { display: flex; flex-direction: column; gap: 8px; }
+  .day-task-row { display: flex; align-items: flex-start; gap: 10px; }
+  .day-check { width: 20px; height: 20px; min-width: 20px; border-radius: 5px; border: 1.5px solid var(--border2); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; margin-top: 1px; }
+  .day-check:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .day-check.checked { background: var(--green); border-color: var(--green); }
+  .day-check.checked::after { content: '✓'; color: #000; font-size: 12px; font-weight: 700; }
+  .day-task-text { font-size: 13px; color: var(--text); line-height: 1.5; flex: 1; }
+
+  /* LINKS */
+  .day-links { display: flex; flex-direction: column; gap: 5px; padding-left: 30px; }
+  .link-item { display: flex; align-items: flex-start; gap: 8px; }
+  .link-rank { font-size: 10px; font-weight: 700; color: var(--muted); min-width: 16px; padding-top: 2px; }
+  .link-info { display: flex; flex-direction: column; gap: 1px; flex: 1; }
+  .link-a { font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 500; line-height: 1.4; }
+  .link-a:hover { color: #7aa2ff; text-decoration: underline; }
+  .link-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .link-badge { font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 10px; flex-shrink: 0; margin-top: 2px; }
+  .lb-official { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .lb-free { background: rgba(79,124,255,0.12); color: #7aa2ff; border: 1px solid rgba(79,124,255,0.3); }
+  .lb-paid { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .lb-yt { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+  /* LOG section per day */
+  .day-log-toggle { font-size: 11px; color: var(--muted); cursor: pointer; padding-left: 30px; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+  .day-log-toggle:hover { color: var(--accent); }
+  .day-log-area { display: none; padding-left: 30px; margin-top: 4px; }
+  .day-log-area.open { display: block; }
+  .day-log-input { width: 100%; background: var(--surface2); border: 1px solid var(--border2); border-radius: 6px; color: var(--text); font-size: 12px; font-family: var(--font); padding: 7px 10px; resize: vertical; min-height: 52px; outline: none; line-height: 1.5; }
+  .day-log-input:focus { border-color: var(--accent); }
+  .day-log-input::placeholder { color: var(--muted); }
+  .day-log-save { font-size: 11px; color: var(--green); cursor: pointer; margin-top: 3px; display: inline-block; }
+  .day-log-saved { font-size: 11px; color: var(--muted); font-style: italic; }
+
+  /* ALERT */
+  .week-alert { margin: 0 16px 12px; padding: 9px 13px; border-radius: 8px; font-size: 12px; line-height: 1.6; border-left: 3px solid; }
+  .alert-info    { background: rgba(79,124,255,0.08); border-color: var(--accent); color: #a5b4fc; }
+  .alert-warn    { background: rgba(245,158,11,0.08); border-color: var(--amber); color: #fcd34d; }
+  .alert-success { background: rgba(34,197,94,0.08); border-color: var(--green); color: #86efac; }
+  .alert-danger  { background: rgba(239,68,68,0.08); border-color: var(--red); color: #fca5a5; }
+
+  /* SECTIONS TAB */
+  .sg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:600px) { .sg-grid { grid-template-columns: 1fr; } }
+  .sg-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; }
+  .sg-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .sg-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; font-family: var(--mono); }
+  .sg-tip { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+  .sg-aman { padding: 8px 12px; border-radius: 6px; font-size: 12px; line-height: 1.5; font-style: italic; margin-bottom: 10px; }
+  .sg-links { display: flex; flex-direction: column; gap: 4px; }
+  .sg-link-item { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+  .sg-link-rank { font-size: 10px; font-weight: 700; color: var(--muted); min-width: 14px; }
+
+  /* RESOURCES TAB */
+  .res-list { display: flex; flex-direction: column; gap: 8px; }
+  .res-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 16px; display: flex; gap: 13px; align-items: flex-start; }
+  .res-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; flex-shrink: 0; margin-top: 2px; letter-spacing: 0.05em; }
+  .badge-official { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .badge-free { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(79,124,255,0.3); }
+  .badge-paid { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .res-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .res-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 4px; }
+  .res-link { font-size: 11px; color: var(--accent); text-decoration: none; font-family: var(--mono); }
+  .res-link:hover { text-decoration: underline; }
+  .res-rating { font-size: 11px; color: var(--amber); margin-top: 3px; }
+
+  /* TRACKER */
+  .tracker-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; margin-bottom: 1.5rem; }
+  @media(max-width:600px) { .tracker-grid { grid-template-columns: repeat(3,1fr); } }
+  .tracker-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; text-align: center; }
+  .tracker-mock { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .tracker-input { background: transparent; border: none; border-bottom: 1px solid var(--border2); color: var(--text); font-size: 15px; font-weight: 700; font-family: var(--mono); width: 65px; text-align: center; outline: none; padding: 2px 0; }
+  .tracker-input::placeholder { color: var(--border2); font-size: 12px; }
+  .tracker-input:focus { border-bottom-color: var(--accent); }
+
+  /* AUDIT LOG */
+  .audit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .audit-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  .audit-table td { padding: 8px 10px; color: var(--text); border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.4; }
+  .audit-table tr:last-child td { border-bottom: none; }
+  .audit-empty { text-align: center; color: var(--muted); padding: 2rem; font-size: 13px; }
+  .clear-btn { font-size: 12px; color: var(--red); cursor: pointer; padding: 4px 12px; border: 1px solid rgba(239,68,68,0.3); border-radius: 6px; background: transparent; }
+  .clear-btn:hover { background: var(--red-bg); }
+  .export-btn { font-size: 12px; color: var(--green); cursor: pointer; padding: 4px 12px; border: 1px solid rgba(34,197,94,0.3); border-radius: 6px; background: transparent; }
+  .export-btn:hover { background: var(--green-bg); }
+
+  /* ALERTS TAB */
+  .alerts-list { display: flex; flex-direction: column; gap: 10px; }
+  .al-card { border-radius: var(--radius); padding: 14px 16px; border-left: 4px solid; }
+  .al-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .al-card p { font-size: 13px; line-height: 1.6; }
+
+  /* MOTIVATION */
+  .mot-list { display: flex; flex-direction: column; gap: 12px; }
+  .mot-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; border-left: 4px solid var(--accent); }
+  .mot-card h4 { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 7px; }
+  .mot-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .target-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 1.5rem; }
+  .tg-card { border-radius: var(--radius); padding: 1rem; text-align: center; border: 1px solid; }
+  .tg-num { font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+  .tg-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+  .section-heading { font-size: 17px; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.3px; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; }
+  .sh2 { font-size: 14px; font-weight: 600; color: var(--text); margin: 1.25rem 0 8px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Aman <span>UCAT + Links</span></div>
+  <div class="nav-links">
+    <div class="nav-link active" onclick="showPanel('schedule',this)">Schedule</div>
+    <div class="nav-link" onclick="showPanel('sections',this)">Sections</div>
+    <div class="nav-link" onclick="showPanel('resources',this)">Resources</div>
+    <div class="nav-link" onclick="showPanel('tracker',this)">Scores</div>
+    <div class="nav-link" onclick="showPanel('audit',this)">Audit Log</div>
+    <div class="nav-link" onclick="showPanel('alerts',this)">Rules</div>
+    <div class="nav-link" onclick="showPanel('motivation',this)">Motivation</div>
+  </div>
+  <div class="nav-score"><span>Target</span><span class="score-pill">1900+</span></div>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">11-Week Intensive — with Links to Every Resource</div>
+  <h1 class="hero-title">Aman's UCAT 2026<br><span class="highlight">Full Link Edition</span></h1>
+  <p class="hero-sub">Every task links directly to the best resource. Links ranked by quality. Every session logged and auditable. 3 July → 16 September 2026.</p>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="stat-val accent">75</div><div class="stat-lbl">Days of prep</div></div>
+    <div class="stat-card"><div class="stat-val green">5</div><div class="stat-lbl">Full mock exams</div></div>
+    <div class="stat-card"><div class="stat-val amber">4</div><div class="stat-lbl">UCAT sections</div></div>
+    <div class="stat-card"><div class="stat-val purple">2700</div><div class="stat-lbl">Max score</div></div>
+  </div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-header">
+    <span id="progress-label">Overall plan completion</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+</div>
+
+<div class="main">
+
+<!-- =================== SCHEDULE =================== -->
+<div class="panel active" id="panel-schedule">
+  <div class="countdown-bar">
+    <div class="cd-item"><div class="cd-num" id="cd-days">—</div><div class="cd-lbl">Days</div></div>
+    <div class="cd-div">:</div>
+    <div class="cd-item"><div class="cd-num" id="cd-hours">—</div><div class="cd-lbl">Hours</div></div>
+    <div class="cd-div">:</div>
+    <div class="cd-item"><div class="cd-num" id="cd-mins">—</div><div class="cd-lbl">Mins</div></div>
+    <div style="margin-left:auto;font-size:12px;color:var(--muted);text-align:right">until deadline<br><strong style="color:var(--text)">16 Sept 2026</strong></div>
+  </div>
+  <div class="week-grid" id="week-grid"></div>
+</div>
+
+<!-- =================== SECTIONS =================== -->
+<div class="panel" id="panel-sections">
+  <div class="section-heading">Section Strategies + Best Links</div>
+  <div class="section-sub">Tailored to Aman — links ranked 1st = best, 2nd = backup, etc.</div>
+  <div class="sg-grid">
+    <div class="sg-card">
+      <div class="sg-title">Verbal Reasoning</div>
+      <div class="sg-meta">44 questions · 21 mins · 28s each</div>
+      <div class="sg-tip">Answer only from the text. Read question before passage. Max 2 mins per passage. Master Can't Tell — most marks lost here.</div>
+      <div class="sg-aman" style="background:var(--amber-bg);color:#fcd34d">⚠ Needs most work — start earliest. Daily reading builds speed.</div>
+      <div class="sg-links">
+        <div class="sg-link-item"><span class="sg-link-rank">1</span><a class="link-a" href="https://www.ucat.ac.uk/ucat/the-test/verbal-reasoning/" target="_blank">UCAT Official VR Guide</a><span class="link-badge lb-official">OFFICIAL</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">2</span><a class="link-a" href="https://www.youtube.com/watch?v=3RHK4HuVwHo" target="_blank">6med VR Full Tutorial (YouTube)</a><span class="link-badge lb-yt">FREE YT</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">3</span><a class="link-a" href="https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/" target="_blank">Medic Portal VR Practice</a><span class="link-badge lb-free">FREE</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">4</span><a class="link-a" href="https://medify.co/ucat/verbal-reasoning" target="_blank">Medify VR Questions</a><span class="link-badge lb-paid">PAID</span></div>
+      </div>
+    </div>
+    <div class="sg-card">
+      <div class="sg-title">Decision Making</div>
+      <div class="sg-meta">29 questions · 31 mins · 64s each</div>
+      <div class="sg-tip">Learn all 6 types: syllogisms, Venn, probability, puzzles, assumptions, interpreting info. Always draw diagrams. Most time per question.</div>
+      <div class="sg-aman" style="background:var(--green-bg);color:#86efac">✓ Gaming brain = natural instinct. Should be highest scoring section.</div>
+      <div class="sg-links">
+        <div class="sg-link-item"><span class="sg-link-rank">1</span><a class="link-a" href="https://www.ucat.ac.uk/ucat/the-test/decision-making/" target="_blank">UCAT Official DM Guide</a><span class="link-badge lb-official">OFFICIAL</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">2</span><a class="link-a" href="https://www.youtube.com/watch?v=Mn4E-KWxLkA" target="_blank">6med DM Full Tutorial (YouTube)</a><span class="link-badge lb-yt">FREE YT</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">3</span><a class="link-a" href="https://www.themedicportal.com/e-learning/ucat/decision-making/" target="_blank">Medic Portal DM Practice</a><span class="link-badge lb-free">FREE</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">4</span><a class="link-a" href="https://www.youtube.com/watch?v=_MWcbLnBjOc" target="_blank">MedicMind DM Walkthrough</a><span class="link-badge lb-yt">FREE YT</span></div>
+      </div>
+    </div>
+    <div class="sg-card">
+      <div class="sg-title">Quantitative Reasoning</div>
+      <div class="sg-meta">36 questions · 26 mins · 43s each</div>
+      <div class="sg-tip">Physics/Chemistry maths advantage. Percentages, ratios, speed/distance/time, compound interest. Mental arithmetic saves seconds.</div>
+      <div class="sg-aman" style="background:var(--green-bg);color:#86efac">✓ Strong natural advantage. Focus on speed — accuracy will follow quickly.</div>
+      <div class="sg-links">
+        <div class="sg-link-item"><span class="sg-link-rank">1</span><a class="link-a" href="https://www.ucat.ac.uk/ucat/the-test/quantitative-reasoning/" target="_blank">UCAT Official QR Guide</a><span class="link-badge lb-official">OFFICIAL</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">2</span><a class="link-a" href="https://www.youtube.com/watch?v=s1QDUwMUMiU" target="_blank">6med QR Full Tutorial (YouTube)</a><span class="link-badge lb-yt">FREE YT</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">3</span><a class="link-a" href="https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/" target="_blank">Medic Portal QR Practice</a><span class="link-badge lb-free">FREE</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">4</span><a class="link-a" href="https://www.mathsisfun.com/speed-distance-time.html" target="_blank">Maths Is Fun — Speed/Distance/Time</a><span class="link-badge lb-free">FREE</span></div>
+      </div>
+    </div>
+    <div class="sg-card">
+      <div class="sg-title">Situational Judgement</div>
+      <div class="sg-meta">69 questions · 26 mins · 22s each</div>
+      <div class="sg-tip">Priority: patient safety → honesty → escalation → teamwork. Must hit Band 1 or 2. Auto-reject at Band 4 from many schools.</div>
+      <div class="sg-aman" style="background:var(--accent-glow);color:#a5b4fc">★ Ward volunteering is a massive edge. Real NHS experience guides every answer.</div>
+      <div class="sg-links">
+        <div class="sg-link-item"><span class="sg-link-rank">1</span><a class="link-a" href="https://www.ucat.ac.uk/ucat/the-test/situational-judgement/" target="_blank">UCAT Official SJT Guide</a><span class="link-badge lb-official">OFFICIAL</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">2</span><a class="link-a" href="https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice" target="_blank">GMC Good Medical Practice</a><span class="link-badge lb-official">ESSENTIAL</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">3</span><a class="link-a" href="https://www.youtube.com/watch?v=yBg0Ks6qFKE" target="_blank">MedicMind SJT Masterclass</a><span class="link-badge lb-yt">FREE YT</span></div>
+        <div class="sg-link-item"><span class="sg-link-rank">4</span><a class="link-a" href="https://www.themedicportal.com/e-learning/ucat/situational-judgement/" target="_blank">Medic Portal SJT Practice</a><span class="link-badge lb-free">FREE</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== RESOURCES =================== -->
+<div class="panel" id="panel-resources">
+  <div class="section-heading">All Resources in One Place</div>
+  <div class="section-sub">Ranked by suitability. Start with Official and Free — only go Paid after Week 4 if needed.</div>
+
+  <div class="sh2">🏆 Official — use these first and repeatedly</div>
+  <div class="res-list" style="margin-bottom:1.25rem">
+    <div class="res-card"><span class="res-badge badge-official">OFFICIAL</span><div><div class="res-name">UCAT Official Practice Tests</div><div class="res-desc">Made by the test creators. The single most important resource. Closest to the real exam in style and difficulty. Do these multiple times throughout the 11 weeks.</div><div class="res-rating">★★★★★ — Most closely mirrors real test</div><a class="res-link" href="https://www.ucat.ac.uk/ucat/practice-tests/" target="_blank">ucat.ac.uk/ucat/practice-tests</a></div></div>
+    <div class="res-card"><span class="res-badge badge-official">OFFICIAL</span><div><div class="res-name">UCAT Registration & Account</div><div class="res-desc">Register your UCAT account here. Apply for the bursary (covers the £70 fee). Book your September test slot from 23 June 2026.</div><div class="res-rating">★★★★★ — Do this in Week 1</div><a class="res-link" href="https://www.ucat.ac.uk/" target="_blank">ucat.ac.uk</a></div></div>
+    <div class="res-card"><span class="res-badge badge-official">ESSENTIAL</span><div><div class="res-name">GMC Good Medical Practice</div><div class="res-desc">Essential reading for SJT. Short document — read once in Week 1 and once again the night before the test. Aman's ward experience makes this deeply familiar already.</div><div class="res-rating">★★★★★ — Essential for SJT Band 1</div><a class="res-link" href="https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice" target="_blank">gmc-uk.org — Good Medical Practice</a></div></div>
+  </div>
+
+  <div class="sh2">✅ Free — highly rated by students</div>
+  <div class="res-list" style="margin-bottom:1.25rem">
+    <div class="res-card"><span class="res-badge badge-free">FREE</span><div><div class="res-name">6med YouTube Channel</div><div class="res-desc">Full section strategy videos. Watch each section tutorial in Week 1 before attempting any questions. Widely regarded as the best free video resource available.</div><div class="res-rating">★★★★★ — Best free video tutorials</div><a class="res-link" href="https://www.youtube.com/@6med" target="_blank">youtube.com/@6med</a></div></div>
+    <div class="res-card"><span class="res-badge badge-free">FREE</span><div><div class="res-name">MedicMind YouTube Channel</div><div class="res-desc">Section walkthroughs and SJT explainers. Particularly strong on explaining NHS values and SJT thinking in plain language accessible to a 17-year-old.</div><div class="res-rating">★★★★☆ — Excellent for SJT and DM</div><a class="res-link" href="https://www.youtube.com/@MedicMind" target="_blank">youtube.com/@MedicMind</a></div></div>
+    <div class="res-card"><span class="res-badge badge-free">FREE</span><div><div class="res-name">The Medic Portal — Free Questions</div><div class="res-desc">Free section practice questions for all 4 UCAT sections. Good for variety once the official tests have been completed. Well-structured and clearly explained.</div><div class="res-rating">★★★★☆ — Good variety of question types</div><a class="res-link" href="https://www.themedicportal.com/e-learning/ucat/" target="_blank">themedicportal.com/e-learning/ucat</a></div></div>
+    <div class="res-card"><span class="res-badge badge-free">FREE</span><div><div class="res-name">Medistudents / Medibuddy Question Bank</div><div class="res-desc">Adaptive question bank — tells Aman which question types to focus on based on his own performance. Good for targeted daily practice sessions.</div><div class="res-rating">★★★★☆ — Best free adaptive bank</div><a class="res-link" href="https://www.medistudents.com/" target="_blank">medistudents.com</a></div></div>
+    <div class="res-card"><span class="res-badge badge-free">FREE</span><div><div class="res-name">UCAT Ninja — Free Trial</div><div class="res-desc">Strong question bank with good explanations. Free trial gives access to a solid set of practice questions across all sections. Well-reviewed by recent applicants.</div><div class="res-rating">★★★★☆ — Well-reviewed free trial</div><a class="res-link" href="https://www.ucatninja.com/" target="_blank">ucatninja.com</a></div></div>
+    <div class="res-card"><span class="res-badge badge-free">FREE</span><div><div class="res-name">MathsGenie — Mental Arithmetic</div><div class="res-desc">Free maths practice for the QR section. Percentages, ratios, fractions, decimals. Good for building mental arithmetic speed which saves seconds in QR.</div><div class="res-rating">★★★★☆ — Great QR maths warm-up</div><a class="res-link" href="https://www.mathsgenie.co.uk/" target="_blank">mathsgenie.co.uk</a></div></div>
+  </div>
+
+  <div class="sh2">💳 Paid — invest only after Week 4 if needed</div>
+  <div class="res-list">
+    <div class="res-card"><span class="res-badge badge-paid">PAID ~£79</span><div><div class="res-name">Medify</div><div class="res-desc">The most widely used paid UCAT platform. 6 full mock exams plus thousands of adaptive questions across all sections. Excellent interface and detailed explanations. Used by the majority of high scorers.</div><div class="res-rating">★★★★★ — Most popular paid platform among 2000+ scorers</div><a class="res-link" href="https://medify.co/ucat" target="_blank">medify.co/ucat</a></div></div>
+    <div class="res-card"><span class="res-badge badge-paid">PAID ~£99</span><div><div class="res-name">6med Ultimate Package</div><div class="res-desc">Live teaching sessions, full mocks, personal statement help, and interview prep included. Premium and comprehensive. Good value if planning full medicine application support beyond just UCAT.</div><div class="res-rating">★★★★★ — Best all-in-one package</div><a class="res-link" href="https://6med.co.uk/ucat" target="_blank">6med.co.uk/ucat</a></div></div>
+    <div class="res-card"><span class="res-badge badge-paid">PAID ~£49</span><div><div class="res-name">UCAT Ninja Premium</div><div class="res-desc">Full access to the adaptive question bank with detailed analytics. More affordable than Medify. Good as a supplementary resource rather than a primary one.</div><div class="res-rating">★★★★☆ — Good value supplementary tool</div><a class="res-link" href="https://www.ucatninja.com/" target="_blank">ucatninja.com</a></div></div>
+  </div>
+</div>
+
+<!-- =================== TRACKER =================== -->
+<div class="panel" id="panel-tracker">
+  <div class="section-heading">Score Tracker</div>
+  <div class="section-sub">Log every mock score. Watch the upward trend. It will come.</div>
+  <div class="tracker-grid">
+    <div class="tracker-card"><div class="tracker-mock">Baseline</div><input class="tracker-input" id="score-0" type="number" placeholder="—" onchange="saveScore(0,this.value)"></div>
+    <div class="tracker-card"><div class="tracker-mock">Mock 1 Wk4</div><input class="tracker-input" id="score-1" type="number" placeholder="—" onchange="saveScore(1,this.value)"></div>
+    <div class="tracker-card"><div class="tracker-mock">Mock 2 Wk6</div><input class="tracker-input" id="score-2" type="number" placeholder="—" onchange="saveScore(2,this.value)"></div>
+    <div class="tracker-card"><div class="tracker-mock">Mock 3 Wk8</div><input class="tracker-input" id="score-3" type="number" placeholder="—" onchange="saveScore(3,this.value)"></div>
+    <div class="tracker-card"><div class="tracker-mock">Mock 4 Wk9</div><input class="tracker-input" id="score-4" type="number" placeholder="—" onchange="saveScore(4,this.value)"></div>
+    <div class="tracker-card"><div class="tracker-mock">Mock 5 Wk10</div><input class="tracker-input" id="score-5" type="number" placeholder="—" onchange="saveScore(5,this.value)"></div>
+  </div>
+  <canvas id="score-chart" height="200" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:block;margin-bottom:1.5rem"></canvas>
+  <div class="target-grid">
+    <div class="tg-card" style="border-color:rgba(34,197,94,0.3);background:var(--green-bg)"><div class="tg-num" style="color:var(--green)">1700</div><div class="tg-lbl">Keele A104 — the floor</div></div>
+    <div class="tg-card" style="border-color:rgba(245,158,11,0.3);background:var(--amber-bg)"><div class="tg-num" style="color:var(--amber)">1900</div><div class="tg-lbl">Aman's 11-week goal</div></div>
+    <div class="tg-card" style="border-color:rgba(79,124,255,0.3);background:var(--accent-glow)"><div class="tg-num" style="color:var(--accent)">2000+</div><div class="tg-lbl">Stretch — every door</div></div>
+  </div>
+</div>
+
+<!-- =================== AUDIT LOG =================== -->
+<div class="panel" id="panel-audit">
+  <div class="section-heading">Audit Log</div>
+  <div class="section-sub">Every task completion, link click, and session note — automatically recorded.</div>
+  <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap">
+    <button class="export-btn" onclick="exportAudit()">Export as CSV</button>
+    <button class="clear-btn" onclick="clearAudit()">Clear audit log</button>
+  </div>
+  <div id="audit-container">
+    <table class="audit-table" id="audit-table">
+      <thead><tr><th>Date & Time</th><th>Type</th><th>Description</th><th>Week / Day</th></tr></thead>
+      <tbody id="audit-body"></tbody>
+    </table>
+    <div class="audit-empty" id="audit-empty" style="display:none">No audit entries yet. Tick tasks and click links to start building the log.</div>
+  </div>
+</div>
+
+<!-- =================== ALERTS =================== -->
+<div class="panel" id="panel-alerts">
+  <div class="section-heading">Critical Rules</div>
+  <div class="section-sub">Break none of these.</div>
+  <div class="alerts-list">
+    <div class="al-card" style="background:var(--red-bg);border-color:var(--red)"><h4 style="color:var(--red)">Never skip a mock review</h4><p style="color:#fca5a5">Doing mocks without reviewing wrong answers is the single biggest mistake UCAT candidates make. Spend at least 1 hour reviewing every mock immediately after completing it.</p></div>
+    <div class="al-card" style="background:var(--red-bg);border-color:var(--red)"><h4 style="color:var(--red)">Never leave a blank answer</h4><p style="color:#fca5a5">There is NO negative marking. Always answer every question — flag and return if time allows but never leave blank. Every unanswered question is a free mark given away.</p></div>
+    <div class="al-card" style="background:var(--amber-bg);border-color:var(--amber)"><h4 style="color:var(--amber)">No new techniques in the final 2 weeks</h4><p style="color:#fcd34d">New strategies in Weeks 10 and 11 cause confusion. Only use techniques that are already automatic and familiar. Trust what has been built.</p></div>
+    <div class="al-card" style="background:var(--amber-bg);border-color:var(--amber)"><h4 style="color:var(--amber)">Ignore Abstract Reasoning content</h4><p style="color:#fcd34d">Abstract Reasoning was removed from the UCAT in 2025. Any resource still listing it is out of date. Time spent on it is completely wasted.</p></div>
+    <div class="al-card" style="background:var(--accent-glow);border-color:var(--accent)"><h4 style="color:var(--accent)">Book test slot in Week 1</h4><p style="color:#a5b4fc">Booking opens 23 June 2026. Aim for 10–12 September. Coventry and Birmingham Pearson VUE centres fill weeks ahead. Book immediately when booking opens.</p></div>
+    <div class="al-card" style="background:var(--accent-glow);border-color:var(--accent)"><h4 style="color:var(--accent)">Apply for the UCAT bursary</h4><p style="color:#a5b4fc">The bursary covers the £70 test fee. Check eligibility at ucat.ac.uk and apply before booking. Coventry school background may qualify.</p></div>
+    <div class="al-card" style="background:var(--green-bg);border-color:var(--green)"><h4 style="color:var(--green)">Rest is preparation</h4><p style="color:#86efac">Gym and martial arts sessions improve cognitive performance measurably. Keep training throughout all 11 weeks. Scheduled rest days are not wasted days.</p></div>
+  </div>
+</div>
+
+<!-- =================== MOTIVATION =================== -->
+<div class="panel" id="panel-motivation">
+  <div class="section-heading">For Aman — When It Gets Hard</div>
+  <div class="section-sub">Read this on the bad days.</div>
+  <div class="mot-list">
+    <div class="mot-card"><h4>When a mock score disappoints</h4><p>Every wrong answer in practice is a point saved on test day. In martial arts you don't quit because a sparring session went badly — you find out what needs work and come back sharper. The UCAT is exactly the same.</p></div>
+    <div class="mot-card"><h4>When time pressure feels impossible</h4><p>Aman has built Lego at speed. He makes decisions in games under pressure. His brain is already wired for fast pattern recognition. The UCAT is a new game — and every game has strategies that can be learned.</p></div>
+    <div class="mot-card"><h4>When motivation drops</h4><p>Picture a patient on that ward. Someone frightened, lonely, who needed someone to stop and talk to them. That is who Aman will one day treat and help to recover. The UCAT is 11 weeks. Medicine is a lifetime.</p></div>
+    <div class="mot-card"><h4>What Aman already is at 17</h4><p>He volunteers in an NHS ward with real patients. He is earning DofE Gold. He trains in martial arts. He goes to the gym. He is disciplined, compassionate, and resilient. He is already more prepared for medicine than most applicants twice his age.</p></div>
+    <div class="mot-card"><h4>On test day morning</h4><p>Everything built over 11 weeks is inside Aman's brain. The techniques are trained. The strategies are automatic. Eat a proper breakfast. Leave 45 minutes early. Arrive calm. The test is two hours. He is ready.</p></div>
+  </div>
+  <div class="target-grid">
+    <div class="tg-card" style="border-color:rgba(34,197,94,0.3);background:var(--green-bg)"><div class="tg-num" style="color:var(--green)">1700</div><div class="tg-lbl">Keele A104 opens. The floor.</div></div>
+    <div class="tg-card" style="border-color:rgba(245,158,11,0.3);background:var(--amber-bg)"><div class="tg-num" style="color:var(--amber)">1900</div><div class="tg-lbl">Many doors open. The goal.</div></div>
+    <div class="tg-card" style="border-color:rgba(79,124,255,0.3);background:var(--accent-glow)"><div class="tg-num" style="color:var(--accent)">2000+</div><div class="tg-lbl">Every door opens. The stretch.</div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ─── WEEK DATA WITH LINKS ───────────────────────────────────────────────────
+const WEEKS = [
+  { id:'wk1', num:'Week 1', title:'Baseline — know yourself', dates:'3–9 Jul', color:'#4f7cff', colorBg:'rgba(79,124,255,0.12)',
+    days:[
+      { date:'Thu 3 Jul', tag:'setup', label:'Setup',
+        task:'Create your UCAT account at ucat.ac.uk. Read all 4 section guides on the official site. Apply for the bursary if eligible — it covers the full £70 test fee.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/register/', text:'UCAT Registration — create account here', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/bursary/', text:'UCAT Bursary Application — apply before booking', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official Section Guides — read all 4', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Fri 4 Jul', tag:'mock', label:'Baseline',
+        task:'Sit the official UCAT diagnostic test with NO preparation first. This raw score is your true starting point and tells you exactly where to focus over the next 11 weeks.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Diagnostic Test — sit this today', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/', text:'Medic Portal Free Questions — backup diagnostic', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 5 Jul', tag:'vr', label:'VR',
+        task:'Review your diagnostic results section by section. Watch the 6med free Verbal Reasoning intro video. Note your single weakest section.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=3RHK4HuVwHo', text:'6med VR Full Tutorial — watch this first', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/the-test/verbal-reasoning/', text:'UCAT Official VR Guide — read alongside video', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://www.youtube.com/watch?v=8oFKbPFbqrk', text:'MedicMind VR Strategy Tips', badge:'lb-yt', badgeText:'FREE YT'}
+        ]
+      },
+      { date:'Sun 6 Jul', tag:'dm', label:'DM',
+        task:'Watch the Decision Making tutorial. Do 20 untimed DM questions — focus on understanding every question type, not speed yet. Draw every diagram on paper.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=Mn4E-KWxLkA', text:'6med DM Full Tutorial — watch first', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/the-test/decision-making/', text:'UCAT Official DM Guide', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM Practice Questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Mon 7 Jul', tag:'qr', label:'QR',
+        task:'Watch QR tutorial. Do 20 untimed QR questions. Mental arithmetic warm-up: percentages, ratios, areas, volumes. 15 minutes of maths drills.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=s1QDUwMUMiU', text:'6med QR Full Tutorial — watch first', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/the-test/quantitative-reasoning/', text:'UCAT Official QR Guide', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://www.mathsgenie.co.uk/percentages.html', text:'MathsGenie — Percentage Drills', badge:'lb-free', badgeText:'FREE'},
+          {rank:4, url:'https://www.mathsisfun.com/ratios.html', text:'Maths Is Fun — Ratio Practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 8 Jul', tag:'sjt', label:'SJT',
+        task:'Read GMC Good Medical Practice — essential SJT reading, short document. Do 20 SJT practice questions. Reflect on real situations from your ward volunteering.',
+        links:[
+          {rank:1, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC Good Medical Practice — read this today', badge:'lb-official', badgeText:'ESSENTIAL'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/the-test/situational-judgement/', text:'UCAT Official SJT Guide', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://www.youtube.com/watch?v=yBg0Ks6qFKE', text:'MedicMind SJT Masterclass', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:4, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT Practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 9 Jul', tag:'vr', label:'VR',
+        task:'Do 30 VR True/False/Can\'t Tell questions untimed. Practise answering only from the text — never use outside knowledge. Focus entirely on the Can\'t Tell option.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'Official UCAT Practice — VR questions', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR — True/False/Can\'t Tell drill', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.youtube.com/watch?v=TdJxA5bkqZ0', text:'6med — Can\'t Tell Strategy Video', badge:'lb-yt', badgeText:'FREE YT'}
+        ]
+      }
+    ],
+    alert:{type:'info', text:'Book your test slot this week. Booking opens 23 June 2026 at ucat.ac.uk. Aim for 10–12 September. Coventry and Birmingham slots fill fast.'}
+  },
+
+  { id:'wk2', num:'Week 2', title:'Learn every question type', dates:'10–16 Jul', color:'#22c55e', colorBg:'rgba(34,197,94,0.1)',
+    days:[
+      { date:'Thu 10 Jul', tag:'vr', label:'VR',
+        task:'40 VR questions with a 28-second limit each. Write down specifically why every wrong answer was wrong — look for patterns in your mistakes.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Practice Tests — VR timed', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR Questions', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.medistudents.com/', text:'Medibuddy Adaptive VR Bank', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 11 Jul', tag:'dm', label:'DM',
+        task:'Syllogisms and Venn diagram questions only today. 20 DM questions. Draw every diagram on paper — do not try to do it in your head.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=sqHLiTKlZMU', text:'6med Syllogisms Tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.youtube.com/watch?v=6JwEYamjXoA', text:'6med Venn Diagram Questions Tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM Practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 12 Jul', tag:'qr', label:'QR',
+        task:'15-minute speed maths drill then 30 timed QR questions. Practise the onscreen calculator workflow — find the keys without looking.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official QR Practice — use onscreen calculator', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.mathsgenie.co.uk/', text:'MathsGenie Speed Maths Drills', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR Questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 13 Jul', tag:'sjt', label:'SJT',
+        task:'20 SJT scenarios timed. For every wrong answer — ask: what would the ward nurses or doctors actually do in this situation? Link your ward experience.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT Practice', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.youtube.com/watch?v=yBg0Ks6qFKE', text:'MedicMind SJT — NHS Values Explained', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:3, url:'https://www.england.nhs.uk/nhs-long-term-plan/', text:'NHS Long Term Plan — good background reading', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Mon 14 Jul', tag:'vr', label:'VR',
+        task:'Full timed VR section — 21 minutes, 44 questions. Review all errors immediately after finishing. Write down every mistake type.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Full VR Section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.medistudents.com/', text:'Medibuddy Adaptive VR Bank', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 15 Jul', tag:'dm', label:'DM',
+        task:'Probability and logical puzzle DM questions — 25 timed. Draw solution diagrams for every question even if you know the answer immediately.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=zFZrkCWOHmE', text:'6med DM Probability Questions Tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — Probability & Puzzles', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.mathsisfun.com/probability/', text:'Maths Is Fun — Probability Concepts', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 16 Jul', tag:'rest', label:'Review',
+        task:'Review all wrong answers from the whole week. Find the pattern — which type of question is catching you out most? Plan Week 3 around that finding.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — re-read any section guides for weak areas', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      }
+    ]
+  },
+
+  { id:'wk3', num:'Week 3', title:'Build speed and stamina', dates:'17–23 Jul', color:'#f59e0b', colorBg:'rgba(245,158,11,0.1)',
+    days:[
+      { date:'Thu 17 Jul', tag:'vr', label:'VR',
+        task:'Full timed VR section. Aim to finish with 2 minutes spare. Move on after exactly 2 minutes per passage — no exceptions, no dwelling.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — full timed section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR — timed practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 18 Jul', tag:'dm', label:'DM',
+        task:'Full timed DM section — 31 minutes, 29 questions. Lean into gaming instinct — fast logical deduction under time pressure is your natural strength.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official DM — full timed section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — full timed section', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 19 Jul', tag:'mock', label:'Mini mock',
+        task:'VR then QR back to back with 1 minute break only. Practise mental stamina — the real test has absolutely no breaks between sections.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official — use for back-to-back sections', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.medistudents.com/', text:'Medibuddy — mix VR and QR questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 20 Jul', tag:'sjt', label:'SJT',
+        task:'Full timed SJT — 26 minutes, 69 questions. Re-read your NHS values notes this morning before starting. Aim for Band 1 thinking throughout.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official SJT — full timed section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC Good Medical Practice — re-read before starting', badge:'lb-official', badgeText:'ESSENTIAL'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT Practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Mon 21 Jul', tag:'qr', label:'QR',
+        task:'Charts and graphs questions — data interpretation, percentage change, unit conversion. 36 questions timed. Use calculator only where truly needed.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR — charts and graphs', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.mathsgenie.co.uk/percentages.html', text:'MathsGenie — Percentage Change Drills', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.mathsisfun.com/converting-decimals-fractions.html', text:'Maths Is Fun — Unit Conversions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 22 Jul', tag:'vr', label:'VR',
+        task:'Read one NHS news article and one medical ethics topic this morning. Then 30 VR questions — daily reading builds speed naturally over time.',
+        links:[
+          {rank:1, url:'https://www.bbc.co.uk/news/health', text:'BBC Health News — 15 mins reading', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.nhsconfed.org/news', text:'NHS Confederation News', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR Practice after reading', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 23 Jul', tag:'rest', label:'Review',
+        task:'Full week error log. Update score tracker. Which section needs most focus in Week 4? Identify the specific question types, not just the section.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — revisit any section guide for weak areas', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      }
+    ],
+    alert:{type:'warn', text:'If VR is still your slowest — start reading BBC Health or NHS news for 15 minutes every morning from now. It builds reading speed naturally over 4 weeks.'}
+  },
+
+  { id:'wk4', num:'Week 4', title:'First full mock exam', dates:'24–30 Jul', color:'#a78bfa', colorBg:'rgba(167,139,250,0.1)',
+    days:[
+      { date:'Thu 24 Jul', tag:'dm', label:'DM',
+        task:'Advanced DM — argument analysis and interpreting information. 25 timed questions. Review every wrong answer with a written explanation.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=_MWcbLnBjOc', text:'MedicMind DM — Argument Analysis', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM Advanced Practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 25 Jul', tag:'vr', label:'VR',
+        task:'Full timed VR section. Goal: all 44 answered, no blanks. Flag and guess if time is short — never leave a question empty under any circumstances.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — full timed, no blanks', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.medistudents.com/', text:'Medibuddy VR Adaptive Bank', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 26 Jul', tag:'mock', label:'MOCK 1',
+        task:'Full mock exam — all 4 sections, 2 hours straight. Phone off, quiet room, timer running. Treat it exactly like test day. Log every section score in the tracker.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Full Mock — use this first', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.ucatninja.com/', text:'UCAT Ninja Free Mock — backup option', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://medify.co/ucat', text:'Medify Mock (if starting trial) — best paid mocks', badge:'lb-paid', badgeText:'PAID'}
+        ]
+      },
+      { date:'Sun 27 Jul', tag:'rest', label:'Review',
+        task:'2-hour deep mock review — section by section, question by question. Log the score. Celebrate progress. Plan exactly what to fix next week.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=3RHK4HuVwHo', text:'6med — re-watch weakest section tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — re-read weakest section guide', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Mon 28 Jul', tag:'sjt', label:'SJT',
+        task:'Focus on SJT weak areas from Mock 1. Re-read GMC guidance. 30 targeted SJT questions on the specific types that appeared in your error log.',
+        links:[
+          {rank:1, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC Good Medical Practice — re-read weak areas', badge:'lb-official', badgeText:'ESSENTIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT — targeted practice', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.youtube.com/watch?v=yBg0Ks6qFKE', text:'MedicMind SJT Masterclass — re-watch', badge:'lb-yt', badgeText:'FREE YT'}
+        ]
+      },
+      { date:'Tue 29 Jul', tag:'qr', label:'QR',
+        task:'Speed challenge — 36 QR questions in 20 minutes (stricter than real test). Identify which question types slow you down most — note them.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR — speed challenge', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.mathsgenie.co.uk/', text:'MathsGenie — targeted maths drills', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 30 Jul', tag:'vr', label:'VR + DM',
+        task:'Mixed VR and DM practice. 45 minutes. Focus only on the specific question types that appeared in your Mock 1 error log.',
+        links:[
+          {rank:1, url:'https://www.medistudents.com/', text:'Medibuddy — mix VR and DM adaptive questions', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/', text:'Medic Portal — both VR and DM sections', badge:'lb-free', badgeText:'FREE'}
+        ]
+      }
+    ],
+    alert:{type:'success', text:'Mock 1 score is data, not judgement. Even 1600 tells you exactly what to fix. Students who review thoroughly improve more than students who score highest on Mock 1.'}
+  },
+
+  { id:'wk5', num:'Week 5', title:'Attack your weakest section', dates:'31 Jul – 6 Aug', color:'#f87171', colorBg:'rgba(248,113,113,0.1)',
+    days:[
+      { date:'Thu 31 Jul', tag:'vr', label:'Double session',
+        task:'Double session on your weakest section from Mock 1. Two full timed sections back to back — push through mental fatigue deliberately.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official — first timed section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/', text:'Medic Portal — second timed section', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.medistudents.com/', text:'Medibuddy Adaptive — extra targeted questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 1 Aug', tag:'dm', label:'DM',
+        task:'All 6 DM question types practised separately: syllogisms, Venn diagrams, probability, seating arrangements, assumptions, interpreting information.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=Mn4E-KWxLkA', text:'6med — All 6 DM Types Tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — all question types', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.youtube.com/watch?v=sqHLiTKlZMU', text:'6med — Syllogisms Deep Dive', badge:'lb-yt', badgeText:'FREE YT'}
+        ]
+      },
+      { date:'Sat 2 Aug', tag:'mock', label:'Mini mock',
+        task:'DM and SJT back to back timed. Score and review immediately after. Note which specific question types are still losing marks.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official — DM section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal — SJT section', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 3 Aug', tag:'rest', label:'Light day',
+        task:'30 minutes SJT only — keep it gentle today. Gym or martial arts session. Rest the brain from heavy sessions. Physical recovery matters as much as revision.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT — light 30 min session only', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Mon 4 Aug', tag:'qr', label:'QR',
+        task:'Complex QR — compound interest, speed/distance/time, drug dosage calculations. 30 timed questions. These types appear frequently in the real test.',
+        links:[
+          {rank:1, url:'https://www.mathsisfun.com/money/compound-interest.html', text:'Maths Is Fun — Compound Interest', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.mathsisfun.com/speed-distance-time.html', text:'Maths Is Fun — Speed/Distance/Time', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR — complex question types', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 5 Aug', tag:'vr', label:'VR',
+        task:'Full timed VR. Target: complete 10 passages in 21 minutes. Develop a fast-guess strategy for the final passage if running low on time.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — timed with passage strategy', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.youtube.com/watch?v=TdJxA5bkqZ0', text:'6med — VR Time Management Strategy', badge:'lb-yt', badgeText:'FREE YT'}
+        ]
+      },
+      { date:'Wed 6 Aug', tag:'rest', label:'Review',
+        task:'Error log and score tracker update. Compare Week 5 section scores to Week 1 baseline. The improvement should now be clearly visible.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — review any weak section guides', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      }
+    ]
+  },
+
+  { id:'wk6', num:'Week 6', title:'Second mock — test stamina', dates:'7–13 Aug', color:'#2dd4bf', colorBg:'rgba(45,212,191,0.1)',
+    days:[
+      { date:'Thu 7 Aug', tag:'vr', label:'VR',
+        task:'Keyword scanning technique — answer True/False/Can\'t Tell in under 25 seconds each. Scan the passage, do not read every single word.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=8oFKbPFbqrk', text:'6med VR Scanning Strategy', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR — scanning practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 8 Aug', tag:'dm', label:'DM',
+        task:'Full timed DM section. Remember: no penalty for wrong answers — always answer every question, even if guessing.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official DM — full timed section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — full timed section', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 9 Aug', tag:'mock', label:'MOCK 2',
+        task:'Full mock — 2 hours, exam conditions. Record each section score separately. Compare directly to Mock 1 section by section.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Full Mock', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://medify.co/ucat', text:'Medify Full Mock — if subscribed', badge:'lb-paid', badgeText:'PAID'},
+          {rank:3, url:'https://www.ucatninja.com/', text:'UCAT Ninja Full Mock — free alternative', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 10 Aug', tag:'rest', label:'Review',
+        task:'2-hour mock review. Which sections improved vs Mock 1? Which did not? Adjust Week 7 focus to target specifically what did not improve.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=3RHK4HuVwHo', text:'6med — re-watch weakest section tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — section guide for weak area', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Mon 11 Aug', tag:'sjt', label:'SJT',
+        task:'Advanced SJT — complex multi-step scenarios, ranking questions. 40 timed questions. Patient safety must come first in every answer.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT Advanced', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.youtube.com/watch?v=yBg0Ks6qFKE', text:'MedicMind SJT — Ranking Questions', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:3, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC Good Medical Practice — re-read', badge:'lb-official', badgeText:'ESSENTIAL'}
+        ]
+      },
+      { date:'Tue 12 Aug', tag:'qr', label:'QR',
+        task:'Full QR section. For training: do first 10 questions without the calculator at all — forces mental arithmetic speed for the simplest calculations.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official QR — full section', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.mathsgenie.co.uk/', text:'MathsGenie — mental arithmetic pre-warm-up', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 13 Aug', tag:'vr', label:'VR + DM',
+        task:'Mixed VR and DM — 45 minutes. Focus on maintaining accuracy when mentally tired — this is exactly the real test condition.',
+        links:[
+          {rank:1, url:'https://www.medistudents.com/', text:'Medibuddy — adaptive mix of VR and DM', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/', text:'Medic Portal — both sections', badge:'lb-free', badgeText:'FREE'}
+        ]
+      }
+    ],
+    alert:{type:'info', text:'By Week 6 aim for 1750+ consistently. If still below — try the Medify free trial at medify.co for extra question variety and adaptive targeting.'}
+  },
+
+  { id:'wk7', num:'Week 7', title:'Polish and precision', dates:'14–20 Aug', color:'#e879f9', colorBg:'rgba(232,121,249,0.1)',
+    days:[
+      { date:'Thu 14 Aug', tag:'vr', label:'VR',
+        task:'Target 700+ per VR section. Entirely focus on Can\'t Tell questions — practise resisting the urge to use outside knowledge when answering.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=TdJxA5bkqZ0', text:'6med — Can\'t Tell Mastery Video', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — target 700+', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Fri 15 Aug', tag:'dm', label:'DM',
+        task:'All DM question types — speed challenge. Each type under 60 seconds. Logical instinct should feel close to automatic by now.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — speed challenge all types', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.medistudents.com/', text:'Medibuddy DM — adaptive timed', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 16 Aug', tag:'mock', label:'Mini mock',
+        task:'QR + VR + DM back to back — 1 hour 20 minutes. Focus on not losing marks in the final 10 minutes when fatigue hits hardest.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official — 3 sections back to back', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/', text:'Medic Portal — backup questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 17 Aug', tag:'sjt', label:'SJT',
+        task:'Read one NHS patient story or news item this morning. Apply those real lessons to SJT practice questions. Aim for Band 1 language consistently.',
+        links:[
+          {rank:1, url:'https://www.england.nhs.uk/blog/', text:'NHS England Blog — patient stories', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.nhs.uk/nhs-services/hospitals/', text:'NHS — Your NHS stories', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT Practice after reading', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Mon 18 Aug', tag:'qr', label:'QR',
+        task:'Multi-step QR problems — compound interest, percentage change chains, mixed unit problems. 30 timed. Check every answer before moving on.',
+        links:[
+          {rank:1, url:'https://www.mathsisfun.com/money/compound-interest.html', text:'Maths Is Fun — Compound Interest Practice', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.mathsgenie.co.uk/percentages.html', text:'MathsGenie — Percentage Change Chains', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR — multi-step', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 19 Aug', tag:'vr', label:'VR',
+        task:'Full VR timed. If still not finishing all passages — finalise a clear quick-guess strategy for the last passage to maximise marks from time saved.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — timed with guessing strategy', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.youtube.com/watch?v=3RHK4HuVwHo', text:'6med VR Time Strategy', badge:'lb-yt', badgeText:'FREE YT'}
+        ]
+      },
+      { date:'Wed 20 Aug', tag:'rest', label:'Review',
+        task:'Full error log review and score tracker update. Scores should be trending clearly upward week on week. If not — identify specifically why.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — review any remaining weak sections', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      }
+    ]
+  },
+
+  { id:'wk8', num:'Week 8', title:'Third mock — peak pressure', dates:'21–27 Aug', color:'#38bdf8', colorBg:'rgba(56,189,248,0.1)',
+    days:[
+      { date:'Thu 21 Aug', tag:'dm', label:'DM',
+        task:'Complex DM — multi-step logical problems. Draw diagrams on paper for every question. Target 80%+ accuracy before worrying about time.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=_MWcbLnBjOc', text:'MedicMind DM Complex Problems', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — complex multi-step', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 22 Aug', tag:'vr', label:'VR',
+        task:'Medical passage practice — read clinical trial summaries and NHS reports, then apply your VR technique to extract information under time pressure.',
+        links:[
+          {rank:1, url:'https://www.bbc.co.uk/news/health', text:'BBC Health — read one article for passage practice', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.nice.org.uk/news', text:'NICE — clinical guidance summaries', badge:'lb-free', badgeText:'FREE'},
+          {rank:3, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR — medical passage questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 23 Aug', tag:'mock', label:'MOCK 3',
+        task:'Most important mock yet. Simulate test centre conditions: timed entry, no phone, no notes, quiet room. This is the closest rehearsal to real test day.',
+        links:[
+          {rank:1, url:'https://medify.co/ucat', text:'Medify Full Mock — highest quality mocks', badge:'lb-paid', badgeText:'PAID'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Full Mock — if not on Medify', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://www.ucatninja.com/', text:'UCAT Ninja Full Mock — free backup', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 24 Aug', tag:'rest', label:'Review',
+        task:'Full review and compare to Mocks 1 and 2. Clear upward trend should be visible. If SJT or VR still weak — adjust Week 9 to double down.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=3RHK4HuVwHo', text:'6med — re-watch weakest section tutorial again', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC — re-read if SJT weak', badge:'lb-official', badgeText:'ESSENTIAL'}
+        ]
+      },
+      { date:'Mon 25 Aug', tag:'sjt', label:'SJT',
+        task:'Full SJT section timed. Review answers against the official UCAT band descriptors. Write down which scenarios tripped you up and why.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/the-test/situational-judgement/', text:'UCAT SJT Band Descriptors — read carefully', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT Full Timed', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 26 Aug', tag:'qr', label:'QR',
+        task:'QR speed challenge — 36 questions in 22 minutes (tighter than real test). Practise faster calculator key location — do not look at the keyboard.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official QR — speed challenge', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.mathsgenie.co.uk/', text:'MathsGenie — pre-warm-up before timed practice', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 27 Aug', tag:'vr', label:'VR',
+        task:'Full VR timed. Practise moving on from hard questions without hesitation or panic. Dwelling on one question costs marks on all later questions.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — practise moving on fast', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.medistudents.com/', text:'Medibuddy VR Adaptive', badge:'lb-free', badgeText:'FREE'}
+        ]
+      }
+    ],
+    alert:{type:'warn', text:'By Mock 3 aim for 1850+ consistently. If SJT is below Band 2 — add an extra 30 minutes of SJT every morning in Week 9 on top of the daily plan.'}
+  },
+
+  { id:'wk9', num:'Week 9', title:'Consolidate and sharpen', dates:'28 Aug – 3 Sep', color:'#fb923c', colorBg:'rgba(251,146,60,0.1)',
+    days:[
+      { date:'Thu 28 Aug', tag:'mock', label:'MOCK 4',
+        task:'Full mock using a fresh question bank — the official UCAT second practice test, or start the Medify free trial for access to new questions.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official — second practice test', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://medify.co/ucat', text:'Medify Full Mock — fresh question bank', badge:'lb-paid', badgeText:'PAID'},
+          {rank:3, url:'https://www.ucatninja.com/', text:'UCAT Ninja Full Mock', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Fri 29 Aug', tag:'rest', label:'Review',
+        task:'Full mock review. Identify any remaining error patterns. This is the last major adjustment window. Act on what you find — time is limited now.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/the-test/', text:'UCAT Official — final section review', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Sat 30 Aug', tag:'vr', label:'VR speed drill',
+        task:'44 VR questions in 19 minutes — tighter than the real test. Builds a time buffer for test day nerves and any unexpected slow passages.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — 19 min drill', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/verbal-reasoning/', text:'Medic Portal VR — speed drill backup', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sun 31 Aug', tag:'rest', label:'Light day',
+        task:'30 minutes of SJT reading only — no timed pressure. Gym or martial arts session. Mental reset day — allow the brain to fully recover.',
+        links:[
+          {rank:1, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC Good Medical Practice — light re-read', badge:'lb-official', badgeText:'ESSENTIAL'}
+        ]
+      },
+      { date:'Mon 1 Sep', tag:'dm', label:'DM polish',
+        task:'Your weakest DM question type only — 20 targeted questions with no time pressure. Focus entirely on understanding and getting it right.',
+        links:[
+          {rank:1, url:'https://www.youtube.com/watch?v=Mn4E-KWxLkA', text:'6med — re-watch specific DM type tutorial', badge:'lb-yt', badgeText:'FREE YT'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — targeted weak type', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 2 Sep', tag:'qr', label:'QR',
+        task:'Full QR section. Aim for 90%+ accuracy. Slow down slightly to be more precise — quality over raw speed at this late stage.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official QR — full section precision', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR — accuracy focus', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 3 Sep', tag:'sjt', label:'SJT',
+        task:'40 SJT questions. Before each scenario — think of a specific real ward moment. Let your genuine NHS experience guide every answer.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT — 40 questions', badge:'lb-free', badgeText:'FREE'},
+          {rank:2, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC — quick values reminder before starting', badge:'lb-official', badgeText:'ESSENTIAL'}
+        ]
+      }
+    ]
+  },
+
+  { id:'wk10', num:'Week 10', title:'Final mock — lock in confidence', dates:'4–10 Sep', color:'#4ade80', colorBg:'rgba(74,222,128,0.1)',
+    days:[
+      { date:'Thu 4 Sep', tag:'vr', label:'VR',
+        task:'30 VR questions timed. No new techniques — only use what is already working automatically. This is consolidation, not discovery.',
+        links:[
+          {rank:1, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official VR — 30 questions familiar style', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Fri 5 Sep', tag:'dm', label:'DM',
+        task:'25 DM questions — familiar types only. The goal is confidence and reinforcement, not learning anything new.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/decision-making/', text:'Medic Portal DM — familiar types only', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Sat 6 Sep', tag:'mock', label:'MOCK 5 — FINAL',
+        task:'Final full mock under strictest exam conditions. This is the dress rehearsal. Log the score. Be proud of how far you have come since Week 1.',
+        links:[
+          {rank:1, url:'https://medify.co/ucat', text:'Medify Final Mock — best quality for dress rehearsal', badge:'lb-paid', badgeText:'PAID'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official Full Mock — free option', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:3, url:'https://6med.co.uk/ucat', text:'6med Full Mock — if subscribed', badge:'lb-paid', badgeText:'PAID'}
+        ]
+      },
+      { date:'Sun 7 Sep', tag:'rest', label:'Light review',
+        task:'Brief review of Mock 5 errors only. Then stop. No new material. Plan test day logistics — exact location, travel time, what to eat for breakfast.',
+        links:[
+          {rank:1, url:'https://home.pearsonvue.com/ucat', text:'Pearson VUE — confirm your test centre location', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Mon 8 Sep', tag:'sjt', label:'SJT',
+        task:'20 easy, familiar SJT questions only. Confidence building — not challenge. Keep the brain warm and calm, not stressed.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/situational-judgement/', text:'Medic Portal SJT — easy familiar questions', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Tue 9 Sep', tag:'qr', label:'QR',
+        task:'20 straightforward QR questions. Keep the brain active and warm — but relaxed. No new challenge today.',
+        links:[
+          {rank:1, url:'https://www.themedicportal.com/e-learning/ucat/quantitative-reasoning/', text:'Medic Portal QR — straightforward only', badge:'lb-free', badgeText:'FREE'}
+        ]
+      },
+      { date:'Wed 10 Sep', tag:'rest', label:'Full REST',
+        task:'No UCAT prep at all today. Gym, martial arts, Lego, gaming, family time. The brain needs complete recovery before test week.',
+        links:[]
+      }
+    ],
+    alert:{type:'danger', text:'No new techniques, no panic studying, no new resources this week. What has been built over 10 weeks wins the test. Trust it completely.'}
+  },
+
+  { id:'wk11', num:'Week 11', title:'Test week — execute the plan', dates:'11–16 Sep', color:'#f87171', colorBg:'rgba(248,113,113,0.1)',
+    days:[
+      { date:'Thu 11 Sep', tag:'vr', label:'VR light',
+        task:'30 minutes of light VR only. Calm and familiar questions. Confirm test centre exact location and parking. Check photo ID is ready and valid.',
+        links:[
+          {rank:1, url:'https://home.pearsonvue.com/ucat', text:'Pearson VUE — confirm test centre and ID requirements', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.ucat.ac.uk/ucat/practice-tests/', text:'UCAT Official — 30 mins light VR only', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      },
+      { date:'Fri 12 Sep', tag:'sjt', label:'SJT light',
+        task:'20 minutes of SJT only. Read one reflection from your ward volunteering log. Good meal tonight. In bed before 10pm. Final preparation complete.',
+        links:[
+          {rank:1, url:'https://www.gmc-uk.org/professional-standards/professional-standards-for-doctors/good-medical-practice', text:'GMC Good Medical Practice — final read-through', badge:'lb-official', badgeText:'ESSENTIAL'}
+        ]
+      },
+      { date:'Sat 13 Sep', tag:'rest', label:'Full REST',
+        task:'Complete rest day. Gym or martial arts session. No UCAT at all. Watch something enjoyable. Good dinner. No screens after 9pm.',
+        links:[]
+      },
+      { date:'Sun 14 Sep', tag:'rest', label:'Full REST',
+        task:'Complete rest. Family time. No screens after 9pm. In bed by 10pm. Alarm set twice. Everything is ready. Tomorrow Aman shows what 11 weeks of work looks like.',
+        links:[]
+      },
+      { date:'Mon/Tue 15–16 Sep', tag:'mock', label:'TEST DAY',
+        task:'Proper breakfast. Leave 45 minutes early. Arrive calm and confident. Trust everything built over 11 weeks. Score appears on screen immediately. Use it to finalise university shortlist before the UCAS October deadline.',
+        links:[
+          {rank:1, url:'https://www.ucas.com/undergraduate/applying-to-university/when-to-apply/ucas-undergraduate-deadlines', text:'UCAS Deadlines — plan your application after today', badge:'lb-official', badgeText:'OFFICIAL'},
+          {rank:2, url:'https://www.keele.ac.uk/medicine/applyingformedicine/', text:'Keele Medicine Admissions — A104 Foundation Year', badge:'lb-official', badgeText:'OFFICIAL'}
+        ]
+      }
+    ],
+    alert:{type:'success', text:'1700+ opens Keele A104. 1900+ opens many more doors. 2000+ is competitive across the board. Whatever the number — the ward volunteering, DofE Gold, and strong A-levels make this a compelling application.'}
+  }
+];
+
+// ─── TAG CLASS ───────────────────────────────────────────────────────────────
+function tagClass(t) {
+  return {vr:'tag-vr',dm:'tag-dm',qr:'tag-qr',sjt:'tag-sjt',mock:'tag-mock',rest:'tag-rest',setup:'tag-setup'}[t]||'tag-rest';
+}
+
+// ─── AUDIT ───────────────────────────────────────────────────────────────────
+function logAudit(type, desc, weekDay) {
+  const log = JSON.parse(localStorage.getItem('ucat_audit')||'[]');
+  log.unshift({ ts: new Date().toISOString(), type, desc, weekDay });
+  if (log.length > 500) log.splice(500);
+  localStorage.setItem('ucat_audit', JSON.stringify(log));
+  if (document.getElementById('panel-audit').classList.contains('active')) renderAudit();
+}
+
+function renderAudit() {
+  const log = JSON.parse(localStorage.getItem('ucat_audit')||'[]');
+  const tbody = document.getElementById('audit-body');
+  const empty = document.getElementById('audit-empty');
+  tbody.innerHTML = '';
+  if (!log.length) { empty.style.display='block'; return; }
+  empty.style.display='none';
+  log.forEach(e => {
+    const tr = document.createElement('tr');
+    const d = new Date(e.ts);
+    const fmt = d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    tr.innerHTML = `<td style="color:var(--muted);white-space:nowrap">${fmt}</td><td><span style="font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;background:${e.type==='Task completed'?'var(--green-bg)':e.type==='Link clicked'?'var(--accent-glow)':e.type==='Note saved'?'var(--purple-bg)':'var(--amber-bg)'};color:${e.type==='Task completed'?'var(--green)':e.type==='Link clicked'?'var(--accent)':e.type==='Note saved'?'var(--purple)':'var(--amber)'}">${e.type}</span></td><td>${e.desc}</td><td style="color:var(--muted);font-size:11px">${e.weekDay||''}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function clearAudit() {
+  if (confirm('Clear the entire audit log? This cannot be undone.')) {
+    localStorage.removeItem('ucat_audit');
+    renderAudit();
+  }
+}
+
+function exportAudit() {
+  const log = JSON.parse(localStorage.getItem('ucat_audit')||'[]');
+  if (!log.length) { alert('No audit entries to export yet.'); return; }
+  const rows = [['Date & Time','Type','Description','Week/Day']];
+  log.forEach(e => rows.push([new Date(e.ts).toLocaleString('en-GB'), e.type, '"'+e.desc.replace(/"/g,'""')+'"', e.weekDay||'']));
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'aman-ucat-audit-log.csv'; a.click();
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function renderWeeks() {
+  const container = document.getElementById('week-grid');
+  const saved = JSON.parse(localStorage.getItem('ucat_checks')||'{}');
+  const notes = JSON.parse(localStorage.getItem('ucat_notes')||'{}');
+
+  WEEKS.forEach((wk, wi) => {
+    const card = document.createElement('div');
+    card.className = 'week-card';
+    card.id = wk.id;
+
+    const totalDays = wk.days.length;
+    const doneDays = wk.days.filter((_,di) => saved[`${wk.id}_${di}`]).length;
+
+    let alertHtml = '';
+    if (wk.alert) alertHtml = `<div class="week-alert alert-${wk.alert.type}">${wk.alert.text}</div>`;
+
+    let daysHtml = wk.days.map((d,di) => {
+      const key = `${wk.id}_${di}`;
+      const checked = saved[key];
+      const note = notes[key] || '';
+
+      let linksHtml = '';
+      if (d.links && d.links.length) {
+        linksHtml = `<div class="day-links">${d.links.map(l =>
+          `<div class="link-item">
+            <span class="link-rank">${l.rank}</span>
+            <div class="link-info">
+              <a class="link-a" href="${l.url}" target="_blank" rel="noopener" onclick="logAudit('Link clicked','${l.text.replace(/'/g,"\\'")}','${wk.num} — ${d.date}')">${l.text}</a>
+            </div>
+            <span class="link-badge ${l.badge}">${l.badgeText}</span>
+          </div>`
+        ).join('')}</div>`;
+      }
+
+      const logKey = `log_${key}`;
+      const noteDisplay = note ? `<div class="day-log-saved">📝 ${note}</div>` : '';
+
+      return `<div class="day-row${checked?' done':''}" id="row_${key}">
+        <div class="day-date">${d.date}</div>
+        <div><div class="day-tag ${tagClass(d.tag)}">${d.label}</div></div>
+        <div class="day-content">
+          <div class="day-task-row">
+            <div class="day-check${checked?' checked':''}" onclick="toggleCheck('${key}','${wk.num}','${d.date}')" title="Mark as done"></div>
+            <div class="day-task-text">${d.task}</div>
+          </div>
+          ${linksHtml}
+          <div class="day-log-toggle" onclick="toggleLog('${logKey}')">📓 ${note?'Edit note':'Add session note'}</div>
+          <div class="day-log-area" id="${logKey}">
+            <textarea class="day-log-input" id="ta_${key}" placeholder="Log what you did, score, thoughts...">${note}</textarea>
+            <span class="day-log-save" onclick="saveNote('${key}','${wk.num}','${d.date}')">Save note ✓</span>
+          </div>
+          ${noteDisplay}
+        </div>
+      </div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="week-header" onclick="toggleWeek('${wk.id}')">
+        <div class="week-num" style="background:${wk.colorBg};color:${wk.color}">${wk.num}</div>
+        <div class="week-info">
+          <div class="week-title">${wk.title}</div>
+          <div class="week-dates">${wk.dates}</div>
+        </div>
+        <div class="week-meta">
+          <div class="week-progress-txt">${doneDays}/${totalDays} done</div>
+          <div class="week-chevron" id="chev_${wk.id}">▼</div>
+        </div>
+      </div>
+      <div class="week-body" id="body_${wk.id}">
+        <div class="day-list">${daysHtml}</div>
+        ${alertHtml}
+      </div>`;
+    container.appendChild(card);
+  });
+  updateProgress();
+}
+
+function toggleWeek(id) {
+  const body = document.getElementById('body_'+id);
+  const chev = document.getElementById('chev_'+id);
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  chev.textContent = open ? '▼' : '▲';
+}
+
+function toggleLog(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function saveNote(key, weekNum, day) {
+  const notes = JSON.parse(localStorage.getItem('ucat_notes')||'{}');
+  const val = document.getElementById('ta_'+key).value.trim();
+  notes[key] = val;
+  localStorage.setItem('ucat_notes', JSON.stringify(notes));
+  logAudit('Note saved', val.substring(0,80)+(val.length>80?'...':''), weekNum+' — '+day);
+  const logEl = document.getElementById('log_'+key);
+  if (logEl) logEl.classList.remove('open');
+}
+
+function toggleCheck(key, weekNum, day) {
+  const saved = JSON.parse(localStorage.getItem('ucat_checks')||'{}');
+  saved[key] = !saved[key];
+  localStorage.setItem('ucat_checks', JSON.stringify(saved));
+  const el = document.querySelector(`[onclick="toggleCheck('${key}','${weekNum.replace(/'/g,"\\'")}','${day.replace(/'/g,"\\'")}')"]`);
+  const row = document.getElementById('row_'+key);
+  if (saved[key]) {
+    el.classList.add('checked'); row.classList.add('done');
+    logAudit('Task completed', day + ' task marked complete', weekNum+' — '+day);
+  } else {
+    el.classList.remove('checked'); row.classList.remove('done');
+    logAudit('Task unchecked', day + ' task marked incomplete', weekNum+' — '+day);
+  }
+  updateWeekCounts();
+  updateProgress();
+}
+
+function updateWeekCounts() {
+  const saved = JSON.parse(localStorage.getItem('ucat_checks')||'{}');
+  WEEKS.forEach(wk => {
+    const done = wk.days.filter((_,di) => saved[`${wk.id}_${di}`]).length;
+    const el = document.querySelector(`#${wk.id} .week-progress-txt`);
+    if (el) el.textContent = `${done}/${wk.days.length} done`;
+  });
+}
+
+function updateProgress() {
+  const saved = JSON.parse(localStorage.getItem('ucat_checks')||'{}');
+  const total = WEEKS.reduce((a,wk) => a+wk.days.length, 0);
+  const done = Object.values(saved).filter(Boolean).length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('progress-pct').textContent = pct+'%';
+  document.getElementById('progress-label').textContent = `${done} of ${total} tasks complete`;
+}
+
+// ─── COUNTDOWN ───────────────────────────────────────────────────────────────
+function updateCountdown() {
+  const target = new Date('2026-09-16T15:00:00+01:00');
+  const diff = target - new Date();
+  if (diff <= 0) return;
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  document.getElementById('cd-days').textContent = d;
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+}
+
+// ─── SCORE CHART ─────────────────────────────────────────────────────────────
+function saveScore(idx, val) {
+  const s = JSON.parse(localStorage.getItem('ucat_scores')||'{}');
+  s[idx] = val ? parseInt(val) : null;
+  localStorage.setItem('ucat_scores', JSON.stringify(s));
+  if (val) logAudit('Score logged', 'Mock '+(idx===0?'Baseline':idx)+': '+val, 'Score Tracker');
+  drawChart();
+}
+function loadScores() {
+  const s = JSON.parse(localStorage.getItem('ucat_scores')||'{}');
+  Object.entries(s).forEach(([i,v]) => { const el=document.getElementById('score-'+i); if(el&&v) el.value=v; });
+  drawChart();
+}
+function drawChart() {
+  const canvas = document.getElementById('score-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const scores = JSON.parse(localStorage.getItem('ucat_scores')||'{}');
+  const labels = ['Baseline','Mock 1','Mock 2','Mock 3','Mock 4','Mock 5'];
+  const yMin=800, yMax=2700;
+  const w = canvas.offsetWidth*(window.devicePixelRatio||1);
+  const h = canvas.height*(window.devicePixelRatio||1);
+  canvas.width=w; canvas.height=h;
+  ctx.scale(window.devicePixelRatio||1, window.devicePixelRatio||1);
+  const cw=canvas.offsetWidth, ch=canvas.offsetHeight;
+  const pad={t:20,r:20,b:36,l:48};
+  const pw=cw-pad.l-pad.r, ph=ch-pad.t-pad.b;
+  ctx.clearRect(0,0,cw,ch);
+  [900,1200,1500,1700,1900,2100,2400,2700].forEach(y => {
+    const fy=pad.t+ph-(y-yMin)/(yMax-yMin)*ph;
+    ctx.beginPath();
+    ctx.strokeStyle=y===1700?'rgba(34,197,94,0.4)':y===1900?'rgba(245,158,11,0.4)':'rgba(255,255,255,0.06)';
+    ctx.lineWidth=y===1700||y===1900?1.5:0.5;
+    ctx.setLineDash(y===1700||y===1900?[5,5]:[]);
+    ctx.moveTo(pad.l,fy); ctx.lineTo(pad.l+pw,fy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='10px monospace'; ctx.textAlign='right';
+    ctx.fillText(y,pad.l-5,fy+3);
+    if(y===1700){ctx.fillStyle='rgba(34,197,94,0.6)';ctx.font='9px sans-serif';ctx.textAlign='left';ctx.fillText('Min 1700',pad.l+3,fy-3);}
+    if(y===1900){ctx.fillStyle='rgba(245,158,11,0.6)';ctx.font='9px sans-serif';ctx.textAlign='left';ctx.fillText('Goal 1900',pad.l+3,fy-3);}
+  });
+  labels.forEach((lbl,i) => {
+    const x=pad.l+(i/(labels.length-1))*pw;
+    ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(lbl,x,ch-8);
+  });
+  const pts = [0,1,2,3,4,5].map(i=>scores[i]?{x:pad.l+(i/(labels.length-1))*pw,y:pad.t+ph-(scores[i]-yMin)/(yMax-yMin)*ph}:null).filter(Boolean);
+  if(pts.length>1){
+    ctx.beginPath(); ctx.strokeStyle='#4f7cff'; ctx.lineWidth=2; ctx.lineJoin='round';
+    pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)); ctx.stroke();
+  }
+  pts.forEach(p=>{
+    ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2); ctx.fillStyle='#4f7cff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+  });
+}
+
+// ─── PANELS ──────────────────────────────────────────────────────────────────
+function showPanel(name, el) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  if(name==='tracker') setTimeout(drawChart,50);
+  if(name==='audit') renderAudit();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderWeeks();
+loadScores();
+updateCountdown();
+setInterval(updateCountdown, 30000);
+window.addEventListener('resize',()=>{if(document.getElementById('panel-tracker').classList.contains('active'))drawChart();});
+</script>
+</body>
+</html>
